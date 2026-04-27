@@ -2,23 +2,29 @@
 
 _Version 1.0_
 
-The Urby-Latyny (عربي لاتيني) script is a proposed way to formalize writing Arabic using Latin letters, while trying to maintain English language sound associations when possible.
+**Urby-Latyny (عربي لاتيني)**, or **UL**, is a way to write Arabic using Latin letters.
 
-It looks like this...
+The main reason for UL is simple: Arabic is written right to left, and a lot of software handles that badly. UL makes Arabic text go left to right, so it behaves more like English text in apps, code editors, websites, chats, and documents.
+
+It looks like this:
 
 **Arabic:**
 
 > اليوم كان هادي شوي، فقررت أطلع أمشي شوي بالشارع وأغيّر جو. الجو كان لطيف والناس ماشية على راحتها، وكل واحد مشغول بأموره. بعدين رجعت عالبيت، عملتلي فنجان قهوة وقعدت أفكر بشوية أشياء كنت مأجلها من زمان. مرات الواحد بس يحتاج وقت بسيط مع حاله عشان يرتاح ويرتب أفكاره.
 
-**Urby-Latyny (UL):**
+**Urby-Latyny:**
 
 > alYom kan hady şoy, fqrrt ǎţlu ǎmşy şoy balşaru oǎgy'r jo. alJo kan lţyf oalnas maşyẅ ulaa raḫtha, okl oaḫd mşgol bǎmorh. Budyn rjut ualbyt, umltly fnjan qhoẅ oqudt ǎfkr bşoyẅ ǎşyae knt mǎjlha mn zman. Mrat aloaḫd bs yḫtaj oqt bsyţ mu ḫalh uşan yrtaḫ oyrtb ǎfkarh.
 
-## Motivation
+## Why I made this
 
-My main pain point with using the Arabic script is that it is poorly supported in software because of its right-to-left orientation.
+My main problem with Arabic script is not the script itself. Arabic script is beautiful.
 
-For example, look at the text below:
+The problem is software.
+
+A lot of software still struggles with right-to-left text. It gets even worse when Arabic is mixed with English, numbers, links, code, usernames, or file names.
+
+For example, look at this:
 
 ### Line 1
 
@@ -28,79 +34,128 @@ For example, look at the text below:
 
 > I meant to say `أ` is an Arabic letter followed by `ب`
 
-When GitHub renders `Line 1` (right-to-left) it mixes up the order. I had to start `Line 2` with English (left-to-right) text to make it render correctly.
+When GitHub renders the first line, the order can look wrong because the line starts with Arabic. In the second line, starting with English helps GitHub understand the direction better.
 
-Mixing Arabic and English is not the only issue with Arabic support in software.
+That is a tiny example, but this kind of thing happens everywhere.
 
-In Microsoft Teams on macOS, every time you want to switch writing from English to Arabic, or vice versa, you have to change the language settings of the whole app and restart it.
+In Microsoft Teams on macOS, switching between Arabic and English can be annoying. In WhatsApp Desktop, Arabic can sometimes show in the wrong direction, especially with numbers mixed in. In many apps, moving the cursor through mixed Arabic and English text feels random.
 
-WhatsApp on desktop, isn't much better. While it doesn't require a restart, it sometimes insists on showing Arabic using left-to-right orientation, and showing Arabic numerals in reverse order when mixed in with Arabic script.
+UL is an attempt to avoid those problems by writing Arabic left to right.
 
-Moving the cursor or making selections in text that contains both Arabic and English is also problematic. The cursor jumps around, making it hard to predict where it will go when you press the arrow keys.
+## What UL is trying to do
 
-Arabic support in software seems to come as an afterthought, and it is often buggy and inconsistent. Having a left-to-right Arabic writing system using Latin characters would make Arabic a first-class citizen in software.
+UL is not trying to write Arabic words the way English speakers hear them.
 
-## Overview
+It is trying to write the Arabic letters themselves using Latin letters.
 
-The first point to emphasize is that UL is not trying to make Arabic sounds using the English language. UL is trying to fully represent the Arabic script as it is using Latin characters.
+For example, the Arabic word:
 
-Let me explain.
+> كتاب
 
-In sound-based writing systems (like Arabizi), the word `كتاب` is written as `kitab`, but in UL, it is written as `ktab` because `ك` is `k`, `ت` is `t`, `ا` is `a`, and `ب` is `b`. The `i` sound of `kitab` is not shown in UL because it's not shown in the Arabic script word `كتاب`.
+is written in UL as:
 
-UL is a strict 1-to-1 mapping between Arabic characters and Latin characters.
+> ktab
 
-While sound-based systems are easy to read for English speakers, they are inconsistent and dialect specific. Take the phrase `حبيب القلب` for example. An Egyptian might write that phrase as `7abib el2alb`, while a Saudi might write `7abib algalb`, and another person might write `7abib alqlb`. But in UL, it would be `ḫbyb alqlb` for all dialects. It's up to the reader how they want to say it.
+Not `kitab`.
 
-The benefit of Arabizi is that if you know English, you can more easily read it. You just need to learn a few mappings like that `7` is `ح` and `2` is `ء` and the rest is normal English, but Arabizi is not Arabic. It's English trying to simulate Arabic.
+Why?
 
-UL, on the other hand, is just Arabic, written in Latin characters. The downside is that it is not as intuitive to read for English speakers. It requires learning and practice. Although, one of the design goals is to minimize the learning curve by using intuitive character mappings based on English sound associations.
+Because the Arabic word is made of these letters:
 
-### Design Decisions
+> ك ت ا ب
 
-To explain UL's design decisions, let's start with a thought experiment.
+So UL writes those letters as:
 
-What if I asked you "Assign each Arabic character to a Latin character, to make a Latin-based Arabic writing system." How would you do it?
+> k t a b
 
-You might start by assigning `ا` to `a`, `ب` to `b`, `ت` to `t`, and so on. That's a good start, and it's what UL does. But then you will run into a roadblock.
+The short `i` sound in `kitab` is not written in the Arabic word, so it is not written in UL either.
 
-#### Character count
+That is the main idea.
 
-While the Arabic alphabet is made up of just 28 letters, in writing, it has a lot more. For example, `ا`, has variations such as `أ`, `آ`, and `إ`. `ي` has `ى` and `ئ`. There's also `ة`, `ء`, `ؤ`, and others. In total, you'll find that you'll need 37 Latin characters to represent all the Arabic characters used in writing. But English only has 26 letters.
+UL follows the Arabic spelling, not the pronunciation.
 
-To solve this, UL uses decorated Latin characters. For example, `أ` is represented by `ǎ`, `ض` is represented by `ḑ`, and so on.
+## How this is different from Arabizi (used often in texting)
 
-#### Diagraphs (two-letter combinations)
+Arabizi is usually based on sound.
 
-English uses diagraphs (two-letter combinations) to represent certain sounds, such as `sh` for the `ش` sound, `th` for the `ث` sound.
+For example, the phrase:
 
-UL avoids using diagraphs because they can cause confusion. For example, if we use `sh` for `ش`, then the word `سهل` would be written as `shl`, which is the same as how we would write `شل`. This would make it impossible to distinguish between the two words in UL.
+> حبيب القلب
 
-So Arabic sounds that exist in the English language, but are not represented by a single English letter, are represented by decorated characters in UL. For example, `ش` is represented by `ş`, not `sh`. `خ` is represented by `ķ`, not `kh`. And so on.
+might be written in Arabizi in different ways:
 
-#### Leftover English letters
+- `7abib el2alb`
+- `7abib algalb`
+- `7abib alqlb`
 
-There are letters in the English alphabet that have no sound association with Arabic. For example, `v`, `p`, `w`, and `x`.
+Different people write it differently depending on dialect, habit, or personal preference.
 
-There are also Arabic sounds that are represented in English more than once. For example, `j` and `g`, `o`, `u` and `w`, `y` and `i`, `s` and `c`, etc.
+UL does something different. It follows the Arabic letters:
 
-UL tried its best to give each leftover letter a job to do. The explanation for those jobs is provided below in the "Character Mappings" section.
+> ḫbyb alqlb
 
-#### Typing
+So the spelling stays the same. You can still pronounce it however you normally pronounce Arabic.
 
-UL prioritizes ease of typing. Users could type any character in UL using no more than two keystrokes. That means that each base letter can't have more than one decorated version.
+In short:
 
-So `s` and `ş`, `t` and `ţ`, `k` and `ķ`, `d` and `ḑ`, etc.
+_Arabizi tries to write how Arabic sounds._
 
-The `v` key is reserved for adding an accent to the previous letter. For example, to type `ض`, the user can type `d` followed by `v` to get `ḑ`. To type `ش`, the user can type `s` followed by `v` to get `ş`.
+_UL tries to write how Arabic is spelled._
 
-This simplifies typing and allows UL to be supported by a standard QWERTY keyboard.
+## The basic rules
 
-## Character mappings, harakat, and special properties
+UL tries to follow a few simple rules:
 
-### Character mappings
+1. One Arabic letter should usually become one UL letter.
+2. Avoid two-letter combinations like `sh`, `th`, and `kh` when possible.
+3. Use letters that feel familiar when possible.
+4. Keep typing simple.
+5. Accept that a few letters will be weird at first.
 
-Below is a full list of the character mappings in UL:
+Some mappings are obvious:
+
+| Arabic | UL  |
+| ------ | --- |
+| ا      | a   |
+| ب      | b   |
+| ت      | t   |
+| د      | d   |
+| ف      | f   |
+| ك      | k   |
+| ل      | l   |
+| م      | m   |
+| ن      | n   |
+| ر      | r   |
+| س      | s   |
+| ز      | z   |
+
+Others need special characters:
+
+| Arabic | UL  |
+| ------ | --- |
+| أ      | ǎ   |
+| ء      | ě   |
+| ؤ      | ǒ   |
+| ئ      | ǐ   |
+| ح      | ḩ   |
+| خ      | ķ   |
+| ش      | ş   |
+| ط      | ţ   |
+| ض      | ḑ   |
+| ذ      | ẓ   |
+
+And some are just the best available option:
+
+| Arabic | UL  |
+| ------ | --- |
+| ص      | c   |
+| غ      | g   |
+| ث      | ṗ   |
+| ع      | u   |
+| ة      | ẅ   |
+| ظ      | x   |
+
+## Full letter list
 
 | UL lower-case | UL upper-case | Arabic   |
 | ------------- | ------------- | -------- |
@@ -123,7 +178,6 @@ Below is a full list of the character mappings in UL:
 | k             | K             | ك        |
 | ķ             | Ķ             | خ        |
 | l             | L             | ل        |
-| ł             | Ł             | ال       |
 | m             | M             | م        |
 | n             | N             | ن        |
 | o             | O             | و        |
@@ -141,166 +195,273 @@ Below is a full list of the character mappings in UL:
 | x             | X             | ظ        |
 | y             | Y             | ي        |
 | z             | Z             | ز        |
-| z̧             | Z̧             | ذ        |
+| ẓ             | Ẓ             | ذ        |
 
-Some character mappings are self-explanatory, like `a` is `ا`, `b` is `ب`, `d` is `د`, `f` is `ف`, `h` is `ه`, `j` is `ج`, `k` is `ك`, `l` is `ل`, `m` is `م`, `n` is `ن`, `q` is `ق`, `r` is `ر`, `s` is `س`, `t` is `ت`, and `z` is `ز`.
+## Why not use `sh`, `th`, and `kh`?
 
-But there are more than a few mappings that require explaining.
+English often uses two letters to write one sound:
 
-Let's start by explaining the decorations.
+- `sh`
+- `th`
+- `kh`
+- `gh`
 
-#### The Decorations
+But that causes problems in UL.
 
-Letters that are decorated because they use a `ء` in their Arabic form are decorated with a caron (the little v shape above the letter). For example
+For example, if `sh` means `ش`, then how would you write `سهل`?
 
-- `a` with a caron, which is `ǎ` is `أ`
-- `e` with a caron, which is `ě` is `ء`
-- `o` with a caron, which is `ǒ` is `ؤ`
-- `i` with a caron, which is `ǐ` is `ئ`
+The word `سهل` is made of:
 
-Letters that are decorated because they represent sounds that don't exist in English are decorated with a cedilla (the little tail below the letter). For example:
+> س ه ل
 
-- `d` with a cedilla, which is `ḑ` is `ض`
-- `h` with a cedilla, which is `ḩ` is `ح`
-- `k` with a cedilla, which is `ķ` is `خ`
-- `s` with a cedilla, which is `ş` is `ش`
-- `t` with a cedilla, which is `ţ` is `ط`
-- `z` with a cedilla, which is `z̧` is `ذ`
+So it would become:
 
-#### aa for ى and آ
+> shl
 
-`aa` is mapped to both `ى` and `آ`.
+But `شل` would also become:
 
-The base letter `a` is used for `ا`, and the decorated version `ǎ` is used for `أ`. As explained above, one of the design constraints is that each base letter can only have one decorated version.
+> shl
 
-So if we can't use a decorated version of `a`, what should we do with `ى` and `آ`?
+Now two different Arabic words look exactly the same.
 
-I decided to use `aa` for both `ى` and `آ`.
+That is why UL uses `ş` for `ش` instead of `sh`.
 
-The letters `ى` and `آ` are the only two that are represented by a diagraph (two letters) in UL. There are a couple of reasons this works. First, in Arabic, there are no words that contain `ا` followed immediately by another `ا` (`اا`), so `aa` can be used to represent a letter. Second, `ى` only appears at the end of words, and `آ` never appears at the end of words. That makes it possible to distinguish between the two letters even though they are represented by the same diagraph.
+So:
 
-So say you wanted to write in UL the following sentence:
+| Arabic | Not UL | UL  |
+| ------ | ------ | --- |
+| ش      | sh     | ş   |
+| خ      | kh     | ķ   |
+| غ      | gh     | g   |
+| ث      | th     | ṗ   |
+
+## Why the accents look the way they do
+
+UL mostly uses two kinds of marks.
+
+### The little mark above the letter
+
+This is used for letters related to hamza:
+
+| Arabic | UL  |
+| ------ | --- |
+| أ      | ǎ   |
+| ء      | ě   |
+| ؤ      | ǒ   |
+| ئ      | ǐ   |
+
+### The mark on the letter
+
+| Arabic | UL  |
+| ------ | --- |
+| ح      | ḩ   |
+| خ      | ķ   |
+| ش      | ş   |
+| ط      | ţ   |
+| ض      | ḑ   |
+| ذ      | ẓ   |
+
+Most of these are stable single Unicode characters. `ẓ` replaces the older `z̧` form because it avoids combining-mark issues while still reading as a modified `z`.
+
+The goal is not to make every letter perfect. The goal is to make the system easy enough to learn and easy enough to type.
+
+### `aa` for `ى` and `آ`
+
+UL uses `aa` for both `ى` and `آ`.
+
+This is not perfect, but it works because they usually appear in different places:
+
+- The `ى` comes at the end of a word.
+- The `آ` comes at the beginning or middle of a word.
+
+Example:
+
+**Arabic:**
 
 > آمال حكت سلمى حكاية
 
-You would write it as:
+**UL:**
 
 > Aamal ḩkt Slmaa ḩkayẅ
 
-### c for ص
+### `c` for `ص`
 
-The `س` sound is provided by `s` in UL. `c` was leftover. `ص`
+`s` is already used for `س`, so `ص` needed something else.
 
-so it got assigned to `ص`. This is not ideal because `s` and `c` are very close to each other, but it was the best option available.
+`c` is not perfect, but it is close to `s`, easy to type, and available.
 
-#### g for غ
+### `g` for `غ`
 
-The `غ` is traditionally represented by `gh` in English, but since we are avoiding diagraphs and the `g` letter is free anyway (`ج` is represented by `j`), I decided to use `g` for `غ`.
+`غ` is often written as `gh`, but UL avoids two-letter combinations.
 
-#### ǐ for ئ
+Since `j` is used for `ج`, `g` is available, so UL uses `g` for `غ`.
 
-Since the job of representing `ي` was taken by `y`, `i` was free, so it got the job of representing `ئ`. This also works well because `i` is close enough to the `ئ` sound.
+### `ǐ` for `ئ`
 
-Arabic:
+`ي` is already `y`, so `i` was available.
+
+UL uses `ǐ` instead of plain `i` because plain `i` looks too much like normal English text.
+
+Example:
+
+**Arabic:**
 
 > هو متفائل بالنتيجة
 
-UL:
+**UL:**
 
 > ho mtfaǐl balntyjẅ
 
-But as you may have noticed, the plain `i` doesn't exist in UL. It's always `ǐ`. The reason for this is mainly to provide a visual cue to help readers understand that they are in UL context and not English context.
+### `ṗ` for `ث`
 
-#### ł for ال
+UL cannot use `th`, because that would create confusion.
 
-`al` appears very frequently in Arabic writing that it deserves its own character. UL assigns `ł` to represent `ال`. I'm not sure if this is the best choice, but using this character is entirely optional. You can write `al` as normal.
+`t` is already `ت`, and `ţ` is already `ط`, so `ث` needed another letter.
 
-Arabic:
+`p` was available, but plain `p` looked too easy to confuse with other letters. UL uses `ṗ` because it is a stable single Unicode character and still feels like a modified `p`.
 
-> المملكة العربية السعودية
+Example:
 
-UL (using `al` for `ال`):
+**Arabic:**
 
-> alMmlkẅ alUrbyẅ alSuodyẅ
+> ثقب
 
-UL (using `ł` for `ال`):
+**UL:**
 
-> łMmlkẅ łUrbyẅ łSuodyẅ
+> ṗqb
 
-#### ṗ for ث
+### `u` for `ع`
 
-`ṗ` for `ث` is not great because it doesn't have a strong sound association with `ث`, but it was the best option available.
+`ع` is hard because English does not have this sound.
 
-We can't use `th` as explained before. Also, `t` and `ţ` are taken. I had to find an available Latin character.
+Different people write it different ways in English. For example:
 
-`p` was available, so I decided to assign it to `ث`. However, this didn't work too well because, for some reason, I started mixing up between `p` and `q` in UL. For example, a word like `pqb` would be a valid UL word (`ثقب`) but I was confusing `p` (`ث`) with `q` (`ق`), so I decided to add a dot above the `p` to make it `ṗ` and easier to distinguish from `q`.
+- Ali (علي)
+- Eysa (عيسى)
+- Omar (عمر)
 
-So `ثقب` is `ṗqb` in UL.
+UL uses `u` because it is available and can sit in that general vowel-like space without choosing one dialect pronunciation.
 
-#### u for ع
+Example:
 
-The `ع` is a tricky sound. When Arabic is written using English, `ع` is sometimes represented by an `a` as in the name `Ali` (`علي`), sometimes it's represented by an `e` as in the name `Eysa` (`عيسى`), and other times it's represented by an `o` as in the name `Omar` (`عمر`).
-
-I felt that the most appropriate English letter for that sound is `u` because it too is sometimes pronounced as an "ah" as in `uproot` and sometimes as an `oh` as in `Uno`.
-
-And it works as well as could be expected in UL.
-
-Arabic:
+**Arabic:**
 
 > عندي فكرة
 
-UL:
+**UL:**
 
 > undy fkrẅ
 
-But again, UL is not English. It's Arabic using Latin characters. So there will be a learning curve!
+### `ẅ` for `ة`
 
-#### v (RESERVED)
+Most obvious letters for `ة` were already taken.
 
-The `v` key is located at a convenient location on the QWERTY keyboard, so it's a great candidate for being the modifier key to add an accent to the previous letter. For example, to type `ض`, you can type `d` followed by `v` to get `ḑ`.
+`t`, `h`, and `a` all already have jobs.
 
-`v` could also be used to remove an accent from the previous letter. UL doesn't have `o`, `w`, `i`. If you tried to type the word `deadline` while in UL mode, you would get `deadlǐne` because UL doesn't have the plain `i`, it has `ǐ` instead. To get the plain `i`, you can type `ǐ` followed by `v` to get `i`.
+So UL uses `ẅ`. The two dots help remind you of the two dots in `ة`.
 
-SHIFT + `v` is used to insert harakat. For example, SHIFT + `v` followed by `a` would insert the haraka for fatha (small-cap A) which is `ᴀ`.
+### `x` for `ظ`
 
-#### ẅ for ة
+`ظ` is another letter that does not have a simple English match.
 
-`ẅ` is used to represent `ة` because all the other letters, such as `t`, `ţ`, `h`, `ḩ`, `a`, and `ǎ` are taken. `w` was available, so it got assigned to `ة`. But since plain `w` has a strong sound association with `و`, I decided to use the decorated version `ẅ` for `ة` instead. The two dots in `ẅ` look like the two dots in `ة`, so they provide a nice visual cue.
+UL uses `x` because it was still available, it is easy to type, and it already feels like a strong or unusual sound in many Latin-based writing systems.
 
-### Harakat
+Example:
 
-UL also supports harakat, which are represented by specific characters:
+**Arabic:**
 
-| Haraka        | UL                            |
-| ------------- | ----------------------------- |
-| فتحة          | ᴀ (small-cap A)               |
-| ضمة           | ᴏ (small-cap O)               |
-| كسرة          | ᴇ (small-cap E)               |
-| سكون          | Not supported yet             |
-| شدة           | `'` (Apostrophe)              |
-| شدة + فتحة    | 'ᴀ (apostrophe + small-cap A) |
-| شدة + ضمة     | 'ᴏ (apostrophe + small-cap O) |
-| شدة + كسرة    | 'ᴇ (apostrophe + small-cap E) |
-| تنوين بالفتحة | ɴ (small-cap N)               |
-| تنوين بالضمة  | ᴏɴ (small-cap ON)             |
-| تنوين بالكسرة | ᴇɴ (small-cap EN)             |
+> ظرف
 
-Here are a couple of examples of how harakat are used in UL:
+**UL:**
 
-Arabic:
+> xrf
+
+## Harakat
+
+UL can also write harakat, but they are optional.
+
+Most of the time, you do not need them, just like in normal Arabic.
+
+| Haraka        | UL                |
+| ------------- | ----------------- |
+| فتحة          | ᴀ                 |
+| ضمة           | ᴏ                 |
+| كسرة          | ᴇ                 |
+| سكون          | Not supported yet |
+| شدة           | `'`               |
+| شدة + فتحة    | 'ᴀ                |
+| شدة + ضمة     | 'ᴏ                |
+| شدة + كسرة    | 'ᴇ                |
+| تنوين بالفتحة | ɴ                 |
+| تنوين بالضمة  | ᴏɴ                |
+| تنوين بالكسرة | ᴇɴ                |
+
+Notice that the letters above are all small capital letters. Here is the `A` next to its small capital version:
+
+`Aᴀ`
+
+The small version is the one used for harakat in UL. This is to make them more visible and distinguishable from the regular letters.
+
+Examples:
+
+**Arabic:**
 
 > السَّلامُ عَلَيْكُم ورَحْمَةُ اللهِ وَبَرَكاتُهُ
 
-UL:
+**UL:**
 
 > alSᴀlamᴏ Uᴀlᴀykᴏm oRᴀḫmᴀẅᴏ Allhᴇ oBᴀrkᴀtᴏhᴏ
 
-Arabic:
+**Arabic:**
 
 > شُكْرًا جَزِيلًا
 
-UL:
+**UL:**
 
 > Şᴏkraɴ jᴀzᴇylaɴ
 
-While the UL versions are not as elegant as the Arabic versions, the harakat in the UL version are easier to see due to their size.
+The UL version is not as pretty as Arabic script, but the harakat are bigger and easier to see.
+
+## Typing UL
+
+UL prioritizes ease of typing.
+
+The first planned implementation is a desktop keyboard layout. The goal is that every UL character can be typed with no more than two keystrokes on a standard QWERTY keyboard.
+
+For example:
+
+| Type this    | Get this | Arabic |
+| ------------ | -------- | ------ |
+| `v` then `d` | `ḑ`      | ض      |
+| `v` then `h` | `ḩ`      | ح      |
+| `v` then `k` | `ķ`      | خ      |
+| `v` then `s` | `ş`      | ش      |
+| `v` then `t` | `ţ`      | ط      |
+| `v` then `z` | `ẓ`      | ذ      |
+
+Some UL letters do not need the `v` key because there is only one version of that letter in UL:
+
+| Type this | Get this | Arabic |
+| --------- | -------- | ------ |
+| `p`       | `ṗ`      | ث      |
+| `i`       | `ǐ`      | ئ      |
+| `w`       | `ẅ`      | ة      |
+
+Harakat can use a separate modifier, such as `Shift` + `v`:
+
+| Type this               | Get this | Haraka        |
+| ----------------------- | -------- | ------------- |
+| `Shift` + `v`, then `a` | `ᴀ`      | فتحة          |
+| `Shift` + `v`, then `o` | `ᴏ`      | ضمة           |
+| `Shift` + `v`, then `e` | `ᴇ`      | كسرة          |
+| `Shift` + `v`, then `n` | `ɴ`      | تنوين بالفتحة |
+
+This input method is only a starting point. The writing system is the important part. The exact keyboard layout can change if a better typing experience is found.
+
+## Status
+
+UL is still experimental.
+
+The letter choices, harakat, and keyboard layout may change as the system gets tested more. The goal is to keep the system simple enough to learn, practical enough to type, and close enough to Arabic spelling that Arabic readers can recognize it.
+
+UL is not meant to replace Arabic script. It is just another way to write Arabic when left-to-right text is easier to work with.
